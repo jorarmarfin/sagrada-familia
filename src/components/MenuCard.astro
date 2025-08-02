@@ -1,0 +1,91 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  color: string;
+  section: string;
+  bgGradient: string;
+}
+
+const { title, description, icon, color, section, bgGradient } = Astro.props;
+
+const borderColorClasses = {
+  'red': 'border-[#FF6B6B]',
+  'teal': 'border-[#4ECDC4]',
+  'blue': 'border-[#45B7D1]',
+  'green': 'border-[#96CEB4]',
+  'yellow': 'border-[#FECA57]',
+  'pink': 'border-[#FF9FF3]',
+};
+
+const iconColorClasses = {
+  'red': 'text-[#FF6B6B]',
+  'teal': 'text-[#4ECDC4]',
+  'blue': 'text-[#45B7D1]',
+  'green': 'text-[#96CEB4]',
+  'yellow': 'text-[#FECA57]',
+  'pink': 'text-[#FF9FF3]',
+};
+
+const backgroundClasses = {
+  'red': 'bg-gradient-to-br from-[#FFE5E5] to-white',
+  'teal': 'bg-gradient-to-br from-[#E5F9F6] to-white',
+  'blue': 'bg-gradient-to-br from-[#E5F3FF] to-white',
+  'green': 'bg-gradient-to-br from-[#F0F8F0] to-white',
+  'yellow': 'bg-gradient-to-br from-[#FFF9E5] to-white',
+  'pink': 'bg-gradient-to-br from-[#FFE5FC] to-white',
+};
+---
+
+<div class={`bg-white p-8 rounded-[20px] text-center cursor-pointer transition-all duration-300 shadow-lg border-3 hover:translate-y-[-10px] hover:scale-105 hover:shadow-xl relative overflow-hidden ${borderColorClasses[color]} ${backgroundClasses[color]}`} data-section={section}>
+  <span class={`text-6xl mb-5 block ${iconColorClasses[color]}`}>{icon}</span>
+  <h3 class="text-2xl mb-4 text-gray-800 font-bold">{title}</h3>
+  <p class="text-gray-600 leading-relaxed">{description}</p>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('[data-section]');
+    
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const section = card.getAttribute('data-section');
+        
+        // Visual effect
+        card.classList.add('scale-95');
+        setTimeout(() => {
+          card.classList.remove('scale-95');
+        }, 150);
+        
+        // Placeholder for navigation
+        let message = '';
+        
+        switch(section) {
+          case 'acuerdos':
+            message = '🔔 Navegando a Acuerdos\n\nAquí podrás ver:\n• Acuerdos de reuniones\n• Decisiones comunitarias\n• Compromisos pendientes';
+            break;
+          case 'calendario':
+            message = '📅 Navegando a Calendario\n\nAquí encontrarás:\n• Eventos próximos\n• Celebraciones litúrgicas\n• Actividades del grupo';
+            break;
+          case 'temas':
+            message = '📚 Navegando a Temas\n\nAquí verás:\n• Material de estudio\n• Temas de reflexión\n• Recursos formativos';
+            break;
+          case 'biblia':
+            message = '📖 Navegando a Sagrada Escritura\n\nAquí accederás a:\n• Lecturas bíblicas\n• Herramientas de estudio\n• Reflexiones diarias';
+            break;
+          case 'catecismo':
+            message = '⛪ Navegando a Catecismo\n\nAquí encontrarás:\n• Documentos de la Iglesia\n• Enlaces a recursos católicos\n• Material doctrinal';
+            break;
+          case 'videos':
+            message = '🎥 Navegando a Videos\n\nAquí disfrutarás:\n• Videos formativos\n• Testimonios\n• Conferencias espirituales';
+            break;
+        }
+        
+        if (message) {
+          alert(message);
+        }
+      });
+    });
+  });
+</script>

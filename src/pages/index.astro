@@ -1,11 +1,70 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import MenuCard from '../components/MenuCard.astro';
+import NotificationBar from '../components/NotificationBar.astro';
+import WelcomeMessage from '../components/WelcomeMessage.astro';
+import Footer from '../components/Footer.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const menuItems = [
+  {
+    title: "Acuerdos",
+    description: "Consulta y gestiona los acuerdos tomados en nuestras reuniones comunitarias",
+    icon: "📋",
+    color: "red",
+    section: "acuerdos"
+  },
+  {
+    title: "Calendario de Eventos",
+    description: "Mantente al día con todas las actividades, celebraciones y eventos especiales",
+    icon: "📅",
+    color: "teal",
+    section: "calendario"
+  },
+  {
+    title: "Relación de Temas",
+    description: "Explora los temas de estudio, reflexiones y material de formación espiritual",
+    icon: "📚",
+    color: "blue",
+    section: "temas"
+  },
+  {
+    title: "Sagrada Escritura",
+    description: "Accede a recursos bíblicos, lecturas diarias y herramientas de estudio",
+    icon: "📖",
+    color: "green",
+    section: "biblia"
+  },
+  {
+    title: "Catecismo y Enlaces",
+    description: "Recursos del Catecismo, documentos de la Iglesia y enlaces útiles",
+    icon: "⛪",
+    color: "yellow",
+    section: "catecismo"
+  },
+  {
+    title: "Videos y Multimedia",
+    description: "Contenido audiovisual, testimonios, conferencias y material de apoyo",
+    icon: "🎥",
+    color: "pink",
+    section: "videos"
+  }
+];
 ---
 
 <Layout>
-	<Welcome />
+  <NotificationBar />
+  <WelcomeMessage />
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {menuItems.map(item => (
+      <MenuCard
+        title={item.title}
+        description={item.description}
+        icon={item.icon}
+        color={item.color}
+        section={item.section}
+        bgGradient={`bg-gradient-${item.color}`}
+      />
+    ))}
+  </div>
 </Layout>

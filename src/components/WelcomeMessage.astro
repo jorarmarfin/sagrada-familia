@@ -1,0 +1,16 @@
+---
+interface Props {
+  title?: string;
+  message?: string;
+}
+
+const {
+  title = "🙏 ¡Paz y Bien! 🙏",
+  message = "Bienvenidos al sistema de gestión de nuestro grupo parroquial. Aquí encontrarán todas las herramientas necesarias para fortalecer nuestra fe y comunidad."
+} = Astro.props;
+---
+
+<div class="bg-white p-6 rounded-[15px] text-center mb-8 shadow-lg border-3 border-[#FFD700]">
+  <h2 class="text-[#FF6B6B] text-2xl font-bold mb-3">{title}</h2>
+  <p class="text-gray-600 text-lg leading-relaxed">{message}</p>
+</div>

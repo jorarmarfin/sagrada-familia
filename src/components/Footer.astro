@@ -1,0 +1,15 @@
+---
+interface Props {
+  verse?: string;
+}
+
+const {
+  verse = "Mi Familia y yo serviremos al Señor - Josue 24,15"
+} = Astro.props;
+---
+
+<footer class="bg-[#764ba2] text-white text-center p-6 rounded-[15px] mt-8">
+  <p class="mb-3"><strong>Grupo Parroquial La Sagrada Familia</strong></p>
+  <p class="italic text-lg opacity-90 mb-3">Mi Familia y yo serviremos al Señor - Josue 24,15</p>
+  <p>🕊️ Que la paz de Cristo esté con todos nosotros 🕊️</p>
+</footer>
