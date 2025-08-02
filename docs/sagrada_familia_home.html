@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Sagrada Familia - Sistema de Gestión</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFB6C1 0%, #87CEEB 50%, #98FB98 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: white;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-message {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #FFD700;
+        }
+
+        .welcome-message h2 {
+            color: #FF6B6B;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-card:hover::before {
+            left: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .menu-card.acuerdos {
+            border-color: #FF6B6B;
+            background: linear-gradient(135deg, #FFE5E5, white);
+        }
+
+        .menu-card.calendario {
+            border-color: #4ECDC4;
+            background: linear-gradient(135deg, #E5F9F6, white);
+        }
+
+        .menu-card.temas {
+            border-color: #45B7D1;
+            background: linear-gradient(135deg, #E5F3FF, white);
+        }
+
+        .menu-card.biblia {
+            border-color: #96CEB4;
+            background: linear-gradient(135deg, #F0F8F0, white);
+        }
+
+        .menu-card.catecismo {
+            border-color: #FECA57;
+            background: linear-gradient(135deg, #FFF9E5, white);
+        }
+
+        .menu-card.videos {
+            border-color: #FF9FF3;
+            background: linear-gradient(135deg, #FFE5FC, white);
+        }
+
+        .menu-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .acuerdos .menu-icon { color: #FF6B6B; }
+        .calendario .menu-icon { color: #4ECDC4; }
+        .temas .menu-icon { color: #45B7D1; }
+        .biblia .menu-icon { color: #96CEB4; }
+        .catecismo .menu-icon { color: #FECA57; }
+        .videos .menu-icon { color: #FF9FF3; }
+
+        .menu-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .menu-card p {
+            color: #666;
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+
+        .footer {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .verse {
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .notification-bar {
+            background: linear-gradient(45deg, #FF6B6B, #FECA57);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+
+        .floating-cross {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-cross">✝</div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>✝ La Sagrada Familia ✝</h1>
+            <p>Sistema de Gestión Parroquial</p>
+        </header>
+
+        <div class="notification-bar">
+            <strong>¡Bienvenidos hermanos!</strong> Próxima reunión: Domingo 15 de Diciembre a las 10:00 AM
+        </div>
+
+        <div class="welcome-message">
+            <h2>🙏 ¡Paz y Bien! 🙏</h2>
+            <p>Bienvenidos al sistema de gestión de nuestro grupo parroquial. Aquí encontrarán todas las herramientas necesarias para fortalecer nuestra fe y comunidad.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card acuerdos" onclick="navegarA('acuerdos')">
+                <span class="menu-icon">📋</span>
+                <h3>Acuerdos</h3>
+                <p>Consulta y gestiona los acuerdos tomados en nuestras reuniones comunitarias</p>
+            </div>
+
+            <div class="menu-card calendario" onclick="navegarA('calendario')">
+                <span class="menu-icon">📅</span>
+                <h3>Calendario de Eventos</h3>
+                <p>Mantente al día con todas las actividades, celebraciones y eventos especiales</p>
+            </div>
+
+            <div class="menu-card temas" onclick="navegarA('temas')">
+                <span class="menu-icon">📚</span>
+                <h3>Relación de Temas</h3>
+                <p>Explora los temas de estudio, reflexiones y material de formación espiritual</p>
+            </div>
+
+            <div class="menu-card biblia" onclick="navegarA('biblia')">
+                <span class="menu-icon">📖</span>
+                <h3>Sagrada Escritura</h3>
+                <p>Accede a recursos bíblicos, lecturas diarias y herramientas de estudio</p>
+            </div>
+
+            <div class="menu-card catecismo" onclick="navegarA('catecismo')">
+                <span class="menu-icon">⛪</span>
+                <h3>Catecismo y Enlaces</h3>
+                <p>Recursos del Catecismo, documentos de la Iglesia y enlaces útiles</p>
+            </div>
+
+            <div class="menu-card videos" onclick="navegarA('videos')">
+                <span class="menu-icon">🎥</span>
+                <h3>Videos y Multimedia</h3>
+                <p>Contenido audiovisual, testimonios, conferencias y material de apoyo</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p><strong>Grupo Parroquial La Sagrada Familia</strong></p>
+            <p class="verse">"Como el Padre me ha amado, así también yo os he amado; permaneced en mi amor" - Juan 15:9</p>
+            <p>🕊️ Que la paz de Cristo esté con todos nosotros 🕊️</p>
+        </footer>
+    </div>
+
+    <script>
+        function navegarA(seccion) {
+            // Efecto visual al hacer clic
+            const card = event.currentTarget;
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 150);
+
+            // Aquí se implementaría la navegación real
+            switch(seccion) {
+                case 'acuerdos':
+                    alert('🔔 Navegando a Acuerdos\n\nAquí podrás ver:\n• Acuerdos de reuniones\n• Decisiones comunitarias\n• Compromisos pendientes');
+                    break;
+                case 'calendario':
+                    alert('📅 Navegando a Calendario\n\nAquí encontrarás:\n• Eventos próximos\n• Celebraciones litúrgicas\n• Actividades del grupo');
+                    break;
+                case 'temas':
+                    alert('📚 Navegando a Temas\n\nAquí verás:\n• Material de estudio\n• Temas de reflexión\n• Recursos formativos');
+                    break;
+                case 'biblia':
+                    alert('📖 Navegando a Sagrada Escritura\n\nAquí accederás a:\n• Lecturas bíblicas\n• Herramientas de estudio\n• Reflexiones diarias');
+                    break;
+                case 'catecismo':
+                    alert('⛪ Navegando a Catecismo\n\nAquí encontrarás:\n• Documentos de la Iglesia\n• Enlaces a recursos católicos\n• Material doctrinal');
+                    break;
+                case 'videos':
+                    alert('🎥 Navegando a Videos\n\nAquí disfrutarás:\n• Videos formativos\n• Testimonios\n• Conferencias espirituales');
+                    break;
+            }
+        }
+
+        // Efecto de bienvenida
+        window.addEventListener('load', function() {
+            document.querySelector('.welcome-message').style.animation = 'fadeIn 1s ease-in';
+        });
+
+        // Agregar algunos efectos de animación CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
